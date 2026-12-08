@@ -1,20 +1,3 @@
-//gcc main.c -o bloco -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-
-/*
-Falta fazer:
-[] fazer um struct para organizar os lista e seus índices
-    typedef struct{
-        int num;
-        char value[20][64];
-    }Lista;
-
-    ...
-[] arrumar os nomes das variáveis
-[] dependencia das medidas e tamanho da tela <--
-[] fazer em funções
-*/
-
-
 #include "raylib.h"
 
 #define RAYGUI_IMPLEMENTATION
