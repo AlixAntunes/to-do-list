@@ -49,7 +49,7 @@ int main()
     bool written[NUM_ITENS] = {false};
 
 
-    int x = 0;
+    int temp = 0;
 
     
     while (!WindowShouldClose())   
@@ -59,37 +59,29 @@ int main()
 
             ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR))); 
             
-            for(int i=0;i<=x; i++){
+            for(int i=0;i<=temp; i++){
                 GuiCheckBox((Rectangle){ position, position+i*spacing, list_h, list_h }, NULL, &cbx_status[i]);
                 if(cbx_count<NUM_ITENS){
-                    //if (GuiTextBox((Rectangle){position+30, position+cbx_count*spacing, 128, list_h }, tbx_text, 128, tbx_edit)) tbx_edit = !tbx_edit;
                     GuiTextBox((Rectangle){position+30, position+cbx_count*spacing, 128, list_h }, tbx_text, 128, tbx_edit);
-                    x = cbx_count;
+                    temp = cbx_count;
                 }
-                    if(written[cbx_count] == true && i<cbx_count){
+                if(written[cbx_count] == true && i<cbx_count){
                     GuiLabel((Rectangle){ position+30, position+i*spacing, list_w, list_h }, lista[i]);
                 }
             }
             
-            if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && cbx_count < 20){
+            if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && cbx_count <= NUM_ITENS){
                 strcpy(lista[cbx_count],tbx_text);
                 strcpy(tbx_text, "");
-                if (cbx_count<NUM_ITENS) cbx_count++;                // se eu trocar
-                written[cbx_count] = true;  // essas linhas ele não funciona (não passa no laço if(written[])) e eu não entendi o porq             
+                cbx_count++;               
+                written[cbx_count] = true;                          
             }
 
         EndDrawing();
-        //----------------------------------------------------------------------------------
+        
     }
 
-    // De-Initialization
-    //--------------------------------------------------------------------------------------
-    CloseWindow();        // Close window and OpenGL context
-    //--------------------------------------------------------------------------------------
+    CloseWindow();    
 
     return 0;
 }
-
-//------------------------------------------------------------------------------------
-// Controls Functions Definitions (local)
-//------------------------------------------------------------------------------------
