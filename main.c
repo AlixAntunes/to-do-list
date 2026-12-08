@@ -4,17 +4,23 @@
 #include "raygui.h"
 #include "styles/candy/style_candy.h"
 
-#define NUM_ITENS   4
+#define NUM_ITENS   6
 #define TEXT_LENGHT 12
 
 #define REDISH (Color){179, 72, 72, 255}
 
 typedef struct {
-    bool cbx_status[NUM_ITENS]; // declarar falses na main  
-    bool enter_status[NUM_ITENS]; // declarar falses na main
+    bool cbx_status[NUM_ITENS]; 
+    bool enter_status[NUM_ITENS]; 
     char itens[NUM_ITENS][TEXT_LENGHT];
 }List;
 
+int WriteIten(List *l, char *text, int *c){
+    strcpy(l->itens[*c],text);
+    strcpy(text, "");               
+    l->enter_status[*c] = true;
+    *c = *c + 1;
+}
 
 int main()
 {
@@ -55,6 +61,7 @@ int main()
             
             for(int i=0;i<=temp; i++){
                 GuiCheckBox((Rectangle){ position, position + i*spacing, list_h, list_h }, NULL, &list.cbx_status[i]);
+
                 if(cbx_count<NUM_ITENS){
                     GuiTextBox((Rectangle){position + screenWidth*0.15, position+cbx_count*spacing, screenWidth/1.56, list_h }, tbx_text, TEXT_LENGHT, tbx_edit);
                     temp = cbx_count;
@@ -65,27 +72,13 @@ int main()
                 }
 
                 if(list.cbx_status[i] && list.enter_status[i]){
-                    // desenha o tachado
-
-                    /*   PA 
-                    int a_1 = font_size*2;
-                    int r = font_size/2;
-                    int n = strlen(list.itens[i]);
-                    int a_strlen = a_1 + (n-1)*r;
-                    int strike_lenght = a_strlen;*/
-
-                    int strike_lenght = font_size*2 + (strlen(list.itens[i])-1)*font_size/2;
-                
+                    int strike_lenght = font_size*2 + (strlen(list.itens[i])-1)*font_size/2;          
                     DrawLine(position+screenWidth*0.15, (position+i*spacing)+list_h/1.75, position+strike_lenght,  (position+i*spacing)+list_h/1.75, REDISH);
                 }
             }
-            
-            if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && cbx_count < NUM_ITENS){
-                strcpy(list.itens[cbx_count],tbx_text);
-                strcpy(tbx_text, "");               
-                list.enter_status[cbx_count] = true; 
-                cbx_count++;                         
-            }
+
+            if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER)) && (cbx_count < NUM_ITENS))
+                WriteIten(&list, &tbx_text, &cbx_count);
 
         EndDrawing();
         
