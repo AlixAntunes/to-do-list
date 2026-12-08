@@ -25,26 +25,22 @@ int WriteIten(List *l, char *text, int *c){
 int main()
 {
     const int screenWidth = 200;
-    const int font_size = screenWidth/10;
-
+    const int font = screenWidth/10;
     const int spacing = screenWidth/5;
-    const int position = screenWidth/10;
-
-    const int screenHeight = NUM_ITENS*font_size*2+spacing;
+    const int pos = screenWidth/10;
+    const int screenHeight = NUM_ITENS*font*2+spacing;
+    const int list_h = screenWidth/8;
+    const int list_w = screenWidth/2.6;
 
     InitWindow(screenWidth, screenHeight, "Bloquinho >-<");
     GuiLoadStyleCandy();
     SetTargetFPS(60);
 
-    const int list_h = screenWidth/8;
-    const int list_w = screenWidth/2.6;
+    int line = 0; 
+    int temp = 0;
 
-    int cbx_count = 0; 
-    
     bool tbx_edit = true;
     char tbx_text[TEXT_LENGHT] = "";
-
-    int temp = 0;
 
     List list = {
         .cbx_status   = {false},
@@ -53,32 +49,31 @@ int main()
 
     while (!WindowShouldClose())   
     {
-        
         BeginDrawing();
 
             ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
-            GuiSetStyle(DEFAULT, TEXT_SIZE, font_size); 
+            GuiSetStyle(DEFAULT, TEXT_SIZE, font); 
             
             for(int i=0;i<=temp; i++){
-                GuiCheckBox((Rectangle){ position, position + i*spacing, list_h, list_h }, NULL, &list.cbx_status[i]);
+                GuiCheckBox((Rectangle){ pos, pos + i*spacing, list_h, list_h }, NULL, &list.cbx_status[i]);
 
-                if(cbx_count<NUM_ITENS){
-                    GuiTextBox((Rectangle){position + screenWidth*0.15, position+cbx_count*spacing, screenWidth/1.56, list_h }, tbx_text, TEXT_LENGHT, tbx_edit);
-                    temp = cbx_count;
+                if(line<NUM_ITENS){
+                    GuiTextBox((Rectangle){pos + screenWidth*0.15, pos+line*spacing, screenWidth/1.56, list_h }, tbx_text, TEXT_LENGHT, tbx_edit);
+                    temp = line;
                 }
 
-                if(list.enter_status[i] && i<cbx_count){
-                    GuiLabel((Rectangle){ position + screenWidth*0.15, position + i*spacing, list_w, list_h }, list.itens[i]);
+                if(list.enter_status[i] && i<line){
+                    GuiLabel((Rectangle){ pos + screenWidth*0.15, pos + i*spacing, list_w, list_h }, list.itens[i]);
                 }
 
                 if(list.cbx_status[i] && list.enter_status[i]){
-                    int strike_lenght = font_size*2 + (strlen(list.itens[i])-1)*font_size/2;          
-                    DrawLine(position+screenWidth*0.15, (position+i*spacing)+list_h/1.75, position+strike_lenght,  (position+i*spacing)+list_h/1.75, REDISH);
+                    int strike_lenght = font*2 + (strlen(list.itens[i])-1)*font/2;          
+                    DrawLine(pos+screenWidth*0.15, (pos+i*spacing)+list_h/1.75, pos+strike_lenght,  (pos+i*spacing)+list_h/1.75, REDISH);
                 }
             }
 
-            if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER)) && (cbx_count < NUM_ITENS))
-                WriteIten(&list, &tbx_text, &cbx_count);
+            if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER)) && (line < NUM_ITENS))
+                WriteIten(&list, &tbx_text, &line);
 
         EndDrawing();
         
