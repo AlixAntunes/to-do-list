@@ -7,6 +7,8 @@
 #define NUM_ITENS   4
 #define TEXT_LENGHT 12
 
+#define REDISH (Color){179, 72, 72, 255}
+
 typedef struct {
     bool cbx_status[NUM_ITENS]; // declarar falses na main  
     bool enter_status[NUM_ITENS]; // declarar falses na main
@@ -74,7 +76,7 @@ int main()
 
                     int strike_lenght = font_size*2 + (strlen(list.itens[i])-1)*font_size/2;
                 
-                    DrawLine(position+screenWidth*0.15, (position+i*spacing)+list_h/1.75, position+strike_lenght,  (position+i*spacing)+list_h/1.75, BLACK);
+                    DrawLine(position+screenWidth*0.15, (position+i*spacing)+list_h/1.75, position+strike_lenght,  (position+i*spacing)+list_h/1.75, REDISH);
                 }
             }
             
