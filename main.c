@@ -24,13 +24,13 @@ int WriteIten(List *l, char *text, int *c){
 
 int main()
 {
-    const int screenWidth = 200;
+    const int screenWidth = 300;
     const int font = screenWidth/10;
     const int spacing = screenWidth/5;
     const int pos = screenWidth/10;
     const int screenHeight = NUM_ITENS*font*2+spacing;
     const int list_h = screenWidth/8;
-    const int list_w = screenWidth/2.6;
+    const int list_w = screenWidth/1.56;
 
     InitWindow(screenWidth, screenHeight, "Bloquinho >-<");
     GuiLoadStyleCandy();
@@ -58,7 +58,7 @@ int main()
                 GuiCheckBox((Rectangle){ pos, pos + i*spacing, list_h, list_h }, NULL, &list.cbx_status[i]);
 
                 if(line<NUM_ITENS){
-                    GuiTextBox((Rectangle){pos + screenWidth*0.15, pos+line*spacing, screenWidth/1.56, list_h }, tbx_text, TEXT_LENGHT, tbx_edit);
+                    GuiTextBox((Rectangle){pos + screenWidth*0.15, pos+line*spacing, list_w, list_h }, tbx_text, TEXT_LENGHT, tbx_edit);
                     temp = line;
                 }
 
