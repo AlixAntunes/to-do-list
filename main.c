@@ -1,3 +1,12 @@
+/*
+melhorias
+- suporte para caracteres especiais
+- nomear arquivo
+- carregar arquivo para a interface do bloco
+- permitir alterações
+- apagar itens tchados (com botão)
+*/
+
 #include "raylib.h"
 
 #define RAYGUI_IMPLEMENTATION
@@ -5,7 +14,7 @@
 #include "styles/candy/style_candy.h"
 
 #define NUM_ITENS   6
-#define TEXT_LENGHT 12
+#define TEXT_LENGHT 16
 
 #define REDISH (Color){179, 72, 72, 255}
 
@@ -34,9 +43,14 @@ int CreateFile(List *l, int c){
     */
 
     file = fopen("to-do-list.md", "w");
+    
+    fprintf(file, "To-do-list");
 
-    for (int i = 0; i < c; i++) fprintf(file, "[%s] %s\n", l->cbx_status[i] ? "x" : " ",l->itens[i]);
-
+    for (int i = 0; i < c; i++){
+        char *box_x = l->cbx_status[i] ? "x" : " ";
+        char *strike = l->cbx_status[i] ? "~~" : "";
+        fprintf(file, "\n[%s] %s%s%s", box_x, strike, l->itens[i], strike);
+    }
     fclose(file); 
 
     return false;
