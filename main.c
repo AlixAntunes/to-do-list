@@ -34,24 +34,74 @@ int WriteIten(List *l, char *text, int *c){
 int CreateFile(List *l, int c){
     FILE *file;
 
-    /* nome de arquivo personalizado
-    char filename[16];
-    int c;
+    // nome de arquivo personalizado
+    char filename[20] = "";
 
      // abre janela pedindo pra inserir o nome do arquivo
-         ........ 
-    */
+    InitWindow(200, 50, "Nome do arquivo");
+    GuiLoadStyleCandy();
+    SetTargetFPS(60);
+    bool open = true;
 
-    file = fopen("to-do-list.md", "w");
+    while (!WindowShouldClose() && open){
+        BeginDrawing();
+            ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
+            GuiSetStyle(DEFAULT, TEXT_SIZE, 20); 
+            
+            GuiTextBox((Rectangle){10, 10, 180, 30}, filename, 16, true);
+              
+            printf("FILENAME: %x\n", filename);
+            if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER))){
+               if(filename[0] != '\0') open = 0;
+            }
+        EndDrawing();
+    }
+    CloseWindow(); 
+
+    //file = fopen("to-do-list.md", "w");
+    //if [extensao] then filename, else strcat + .md
+
+    /*printf("\n\n===> aq [1]\n");
+    printf("FILENAME: %s\n", filename);
+    size_t size = strlen(filename);
+    printf("\n\n===> aq [2]");
+    bool extension = false;
+    char title[size];
+
     
-    fprintf(file, "To-do-list");
+    for (int i = 0; i < size; i++){
+        strcpy(title[i], filename[i]);
+        if(strcmp(filename[size], ".")){
+            extension = true;
+            break;
+        }
+    }
+    if (!extension) strcat(filename,".md");
+    file = fopen(filename, "w");
+
+   
+    fprintf(file, "%s\n", title);
+
+    fprintf(file, "To-do-list\n");
 
     for (int i = 0; i < c; i++){
         char *box_x = l->cbx_status[i] ? "x" : " ";
         char *strike = l->cbx_status[i] ? "~~" : "";
         fprintf(file, "\n[%s] %s%s%s", box_x, strike, l->itens[i], strike);
     }
-    fclose(file); 
+    fclose(file);*/
+
+    char *dot = strrchr(filename, '.');
+    if (dot == NULL) strcat(filename, ".md");
+
+    file = fopen(filename, "w");
+    fprintf(file, "To-do-list\n");
+    for (int i = 0; i < c; i++){
+        char *box_x = l->cbx_status[i] ? "x" : " ";
+        char *strike = l->cbx_status[i] ? "~~" : "";
+        fprintf(file, "\n[%s] %s%s%s", box_x, strike, l->itens[i], strike);
+    }
+    fclose(file);
 
     return false;
 }
@@ -122,13 +172,13 @@ int main()
                 WriteIten(&list, &tbx_text, &line);
 
             btn_status = GuiButton((Rectangle){screenWidth/2-btn_w/2, pos + NUM_ITENS*spacing,btn_w, btn_h}, "Criar arquivo");
-            if (btn_status) open = CreateFile(&list, line);
-
+            if (btn_status) open = 0;
+            
         EndDrawing();
-        
     }
-
     CloseWindow();    
+
+    CreateFile(&list, line);
 
     return 0;
 }
