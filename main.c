@@ -1,109 +1,22 @@
 /*
 melhorias
 - suporte para caracteres especiais
-- nomear arquivo
+- ~~nomear arquivo~~
 - carregar arquivo para a interface do bloco
 - permitir alterações
 - apagar itens tchados (com botão)
 */
 
-#include "raylib.h"
-
 #define RAYGUI_IMPLEMENTATION
-#include "raygui.h"
+#include "config.h"
 #include "styles/candy/style_candy.h"
-
-#define NUM_ITENS   6
-#define TEXT_LENGHT 16
-
-#define REDISH (Color){179, 72, 72, 255}
-
-typedef struct {
-    bool cbx_status[NUM_ITENS]; 
-    bool enter_status[NUM_ITENS]; 
-    char itens[NUM_ITENS][TEXT_LENGHT];
-}List;
+#include "arquivo.h"
 
 int WriteIten(List *l, char *text, int *c){
     strcpy(l->itens[*c],text);
     strcpy(text, "");               
     l->enter_status[*c] = true;
     *c = *c + 1;
-}
-
-int CreateFile(List *l, int c){
-    FILE *file;
-
-    // nome de arquivo personalizado
-    char filename[20] = "";
-
-     // abre janela pedindo pra inserir o nome do arquivo
-    InitWindow(200, 50, "Nome do arquivo");
-    GuiLoadStyleCandy();
-    SetTargetFPS(60);
-    bool open = true;
-
-    while (!WindowShouldClose() && open){
-        BeginDrawing();
-            ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
-            GuiSetStyle(DEFAULT, TEXT_SIZE, 20); 
-            
-            GuiTextBox((Rectangle){10, 10, 180, 30}, filename, 16, true);
-              
-            printf("FILENAME: %x\n", filename);
-            if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER))){
-               if(filename[0] != '\0') open = 0;
-            }
-        EndDrawing();
-    }
-    CloseWindow(); 
-
-    //file = fopen("to-do-list.md", "w");
-    //if [extensao] then filename, else strcat + .md
-
-    /*printf("\n\n===> aq [1]\n");
-    printf("FILENAME: %s\n", filename);
-    size_t size = strlen(filename);
-    printf("\n\n===> aq [2]");
-    bool extension = false;
-    char title[size];
-
-    
-    for (int i = 0; i < size; i++){
-        strcpy(title[i], filename[i]);
-        if(strcmp(filename[size], ".")){
-            extension = true;
-            break;
-        }
-    }
-    if (!extension) strcat(filename,".md");
-    file = fopen(filename, "w");
-
-   
-    fprintf(file, "%s\n", title);
-
-    fprintf(file, "To-do-list\n");
-
-    for (int i = 0; i < c; i++){
-        char *box_x = l->cbx_status[i] ? "x" : " ";
-        char *strike = l->cbx_status[i] ? "~~" : "";
-        fprintf(file, "\n[%s] %s%s%s", box_x, strike, l->itens[i], strike);
-    }
-    fclose(file);*/
-
-    char *dot = strrchr(filename, '.');
-    if (dot == NULL) strcat(filename, ".md");
-
-    file = fopen(filename, "w");
-    fprintf(file, "To-do-list\n");
-    for (int i = 0; i < c; i++){
-        char *box_x = l->cbx_status[i] ? "x" : " ";
-        char *strike = l->cbx_status[i] ? "~~" : "";
-        fprintf(file, "\n[%s] %s%s%s", box_x, strike, l->itens[i], strike);
-    }
-    fclose(file);
-
-    return false;
 }
 
 int main()
@@ -137,6 +50,9 @@ int main()
         .enter_status = {false},
     };
 
+    bool janela_1 = true;
+    bool janela_2 = false;
+
     while (!WindowShouldClose() && open)   
     {
         BeginDrawing();
@@ -169,16 +85,43 @@ int main()
 
             // escreve o item
             if ((IsKeyPressed(KEY_ENTER))|| (IsKeyPressed(KEY_KP_ENTER)) && (line < NUM_ITENS))
-                WriteIten(&list, &tbx_text, &line);
+                WriteIten(&list, tbx_text, &line);
 
             btn_status = GuiButton((Rectangle){screenWidth/2-btn_w/2, pos + NUM_ITENS*spacing,btn_w, btn_h}, "Criar arquivo");
-            if (btn_status) open = 0;
+            //printf("\n\nbnt_status = %d\n", btn_status);
+            if(btn_status) janela_2 = true;
+
+            if (janela_2){ 
+                // Desenha um fundo semitransparente opcional
+                tbx_edit = false;
+                DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.4f));
+                char filename[20];
+                int btnAtivo = -1;
+                
+                // Janela flutuante com caixa de texto embutida
+                GuiSetStyle(DEFAULT, TEXT_SIZE, font-6); 
+                int open_2 = GuiTextInputBox(
+                    (Rectangle){ screenWidth*0.105, screenHeight*0.2, screenWidth-spacing, 150 },
+                    "Novo Arquivo",
+                    "Digite o nome do arquivo:",
+                    filename,         
+                    20,                
+                    "Criar;Cancelar",  
+                    &btnAtivo,         
+                    NULL   
+                );
             
+               if(btnAtivo == 1) {
+                printf("Open_2: %d\n", open_2);
+                open = CreateFile(&list, line, filename);
+               }
+            }
+
         EndDrawing();
     }
     CloseWindow();    
 
-    CreateFile(&list, line);
+    
 
     return 0;
 }
