@@ -3,6 +3,8 @@
 Simple to-do-list with file exporting.
 Developed and tested on Linux Mint 22.2
 
+![alt text](img/to-do-list.png?raw=true)
+
 ## Features
 
 - Add items
