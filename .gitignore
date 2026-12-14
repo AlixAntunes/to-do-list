@@ -4,6 +4,6 @@
 !*.h
 !.gitignore
 !.gitmodules
-!.png
+!to-do-list.png
 !Makefile
 !README.md

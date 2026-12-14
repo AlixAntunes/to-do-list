@@ -19,6 +19,8 @@ Developed and tested on Linux Mint 22.2
 
 ## Build and run
 
+```
 cmake -B build
 cmake --build build
 ./build/list
+```
