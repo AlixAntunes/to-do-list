@@ -1,16 +1,7 @@
-/*
-melhorias
-- suporte para caracteres especiais
-- ~~nomear arquivo~~
-- carregar arquivo para a interface do bloco
-- permitir alterações
-- apagar itens tchados (com botão)
-*/
-
 #define RAYGUI_IMPLEMENTATION
-#include "config.h"
-#include "styles/candy/style_candy.h"
-#include "arquivo.h"
+#include "../include/config.h"
+#include "../include/styles/candy/style_candy.h"
+#include "../include/arquivo.h"
 
 int WriteIten(List *l, char *text, int *c){
     strcpy(l->itens[*c],text);
