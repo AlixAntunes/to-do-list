@@ -3,15 +3,27 @@
 
 int CreateFile(List *l, int c, char *filename){
     FILE *file = NULL;
+    char name[64];
+    char path[128];
 
-    char *dot = strrchr(filename, '.');
-    if (dot == NULL) strcat(filename, ".md");
+    strcpy(name, filename);
 
-    printf("filename: %s\n", filename);
-    file = fopen(filename, "w");
+    char *dot = strrchr(name, '.');
+    if (dot == NULL) strcat(name, ".md");
 
-    if(!file) {
-        puts("Error opening file");
+    char *slash = strrchr(name, '/');
+    if (slash == NULL) {
+        snprintf(path, sizeof(path), "created-files/%s", name);
+    } else {
+        snprintf(path, sizeof(path), "%s", name);
+    }
+
+    printf("filename: %s\n", path);
+    
+    file = fopen(path, "w");
+    if (!file) {
+        perror("Error opening file");
+        return -1;
     }
 
     fprintf(file, "To-do-list\n");

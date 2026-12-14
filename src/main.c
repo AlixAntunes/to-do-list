@@ -99,13 +99,14 @@ int main()
                     20,                
                     "Criar;Cancelar",  
                     &btnAtivo,         
-                    NULL   
+                    NULL 
                 );
             
                if(btnAtivo == 1) {
                 printf("Open_2: %d\n", open_2);
                 open = CreateFile(&list, line, filename);
                }
+               if(btnAtivo == 0 || btnAtivo == 2) open = 0;
             }
 
         EndDrawing();
