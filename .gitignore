@@ -4,5 +4,6 @@
 !*.h
 !.gitignore
 !.gitmodules
+!.png
 !Makefile
 !README.md
