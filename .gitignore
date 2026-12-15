@@ -2,6 +2,7 @@
 !*/
 !*.c
 !*.h
+!CMakeLists.txt
 !.gitignore
 !.gitmodules
 !to-do-list.png
